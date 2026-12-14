@@ -53,7 +53,7 @@ const buildParentSummaryEn = (top3, profile) => {
 Based on your child's academic profile:
 
 Recommended Department:
-${top.department}
+${top.name || top.department}
 
 Department Code:
 ${top.code}

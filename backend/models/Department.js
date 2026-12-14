@@ -10,11 +10,19 @@ const departmentSchema = new mongoose.Schema(
       trim: true,
     },
 
+    // seed data uses "name"; keep "department" for older records
+    name: { type: String, trim: true },
+
     department: {
       type: String,
-      required: true,
       trim: true,
     },
+
+    minGPA: { type: Number, min: 0, max: 5, default: 3.0 },
+
+    seats: { type: Number, min: 0, default: 0 },
+
+    tuitionPerSemester: Number,
 
     faculty: {
       type: String,
@@ -78,6 +86,8 @@ const departmentSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
+    // keep every field from the seed data (careers, roadmap, keywords, ...)
+    strict: false,
   }
 );
 

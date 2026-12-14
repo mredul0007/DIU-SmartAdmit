@@ -1,13 +1,15 @@
 # Secrets
 .env
 **/.env
+!**/.env.example
 
 # Node
 node_modules/
 **/node_modules/
 npm-debug.log*
+yarn-error.log*
 
-# Firebase cache
+# Firebase
 .firebase/
 **/.firebase/
 
@@ -15,3 +17,5 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 .idea/
+.vscode/
+*.iml

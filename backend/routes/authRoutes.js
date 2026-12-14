@@ -7,7 +7,7 @@ const hashPassword = (password) =>
   crypto.createHash('sha256').update(password + (process.env.JWT_SECRET || 'smartadmit_secret')).digest('hex');
 
 const generateToken = (user) => {
-  const payload = Buffer.from(JSON.stringify({ id: user._id, sessionId: user.sessionId })).toString('base64');
+  const payload = Buffer.from(JSON.stringify({ id: user._id, sessionId: user.sessionId, role: user.role })).toString('base64');
   const sig = crypto.createHmac('sha256', process.env.JWT_SECRET || 'smartadmit_secret').update(payload).digest('hex');
   return `${payload}.${sig}`;
 };
@@ -53,6 +53,7 @@ router.post('/register', async (req, res) => {
         email: user.email,
         phone: user.phone,
         sessionId: user.sessionId,
+        role: user.role,
       },
     });
   } catch (err) {
@@ -83,6 +84,7 @@ router.post('/login', async (req, res) => {
         email: user.email,
         phone: user.phone,
         sessionId: user.sessionId,
+        role: user.role,
       },
     });
   } catch (err) {
@@ -113,6 +115,7 @@ router.get('/me', async (req, res) => {
         email: user.email,
         phone: user.phone,
         sessionId: user.sessionId,
+        role: user.role,
       },
     });
   } catch (err) {

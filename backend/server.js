@@ -15,6 +15,7 @@ const reportRoutes = require('./routes/reportRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 
 const errorHandler = require('./middleware/errorHandler');
+const { requireAuth, requireRole } = require('./middleware/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -83,7 +84,7 @@ app.use('/api/recommend', recommendRoutes);
 app.use('/api/faq', faqRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/report', reportRoutes);
-app.use('/api/admin', adminRoutes);
+app.use('/api/admin', requireAuth, requireRole('admin'), adminRoutes);
 
 // 404 Handler
 app.use((req, res) => {
